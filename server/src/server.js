@@ -5,14 +5,13 @@ import { seedDatabase } from './seed/seedData.js';
 
 dotenv.config();
 
+const app = createApp();
 const PORT = process.env.PORT || 5000;
 
-async function startServer() {
+async function startLocalServer() {
   try {
     await connectDB();
     await seedDatabase({ force: false });
-
-    const app = createApp();
     app.listen(PORT, () => {
       console.log(`[Server] CartAura API running on http://localhost:${PORT}`);
     });
@@ -22,4 +21,8 @@ async function startServer() {
   }
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startLocalServer();
+}
+
+export default app;

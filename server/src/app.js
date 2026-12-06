@@ -5,6 +5,8 @@ import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
 
+import { connectDB } from './config/db.js';
+import { seedDatabase } from './seed/seedData.js';
 import authRoutes from './routes/authRoutes.js';
 import categoryRoutes from './routes/categoryRoutes.js';
 import productRoutes from './routes/productRoutes.js';
@@ -15,19 +17,39 @@ import couponRoutes from './routes/couponRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
 import { notFoundHandler, errorHandler } from './middleware/errorMiddleware.js';
 
+let seedPromise = null;
+
+async function ensureInitialized() {
+  await connectDB();
+  if (!seedPromise) {
+    seedPromise = seedDatabase({ force: false }).catch((err) => {
+      seedPromise = null;
+      throw err;
+    });
+  }
+  await seedPromise;
+}
+
 export function createApp() {
   const app = express();
 
+  app.set('trust proxy', 1);
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
   const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
     .split(',')
-    .map((o) => o.trim());
+    .map((o) => o.trim())
+    .filter(Boolean);
 
   app.use(
     cors({
       origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV !== 'production') {
+        if (
+          !origin ||
+          allowedOrigins.includes('*') ||
+          allowedOrigins.includes(origin) ||
+          process.env.NODE_ENV !== 'production'
+        ) {
           return callback(null, true);
         }
         return callback(new Error('CORS policy blocked this origin'));
@@ -52,12 +74,32 @@ export function createApp() {
   });
   app.use('/api', apiLimiter);
 
+  app.get('/', (_req, res) => {
+    res.status(200).json({
+      success: true,
+      service: 'CartAura MERN API',
+      health: '/api/health',
+    });
+  });
+
   app.get('/api/health', (_req, res) => {
     res.status(200).json({
       success: true,
       service: 'CartAura MERN API',
       timestamp: new Date().toISOString(),
     });
+  });
+
+  // Ensure MongoDB connection & initial seed on serverless cold starts
+  app.use('/api', async (_req, _res, next) => {
+    try {
+      if (process.env.NODE_ENV !== 'test') {
+        await ensureInitialized();
+      }
+      next();
+    } catch (err) {
+      next(err);
+    }
   });
 
   app.use('/api/auth', authRoutes);
