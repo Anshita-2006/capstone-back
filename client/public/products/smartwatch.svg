@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="100%" stop-color="#99F6E4"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="320" rx="24" fill="url(#bg)"/>
+  <rect x="164" y="42" width="72" height="236" rx="18" fill="#134E4A"/>
+  <rect x="142" y="92" width="116" height="136" rx="30" fill="#0F172A" stroke="#334155" stroke-width="5"/>
+  <rect x="154" y="104" width="92" height="112" rx="22" fill="#020617"/>
+  <circle cx="200" cy="154" r="32" stroke="#14B8A6" stroke-width="6" stroke-dasharray="150 55" stroke-linecap="round"/>
+  <text x="200" y="159" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="700">10:42</text>
+  <text x="200" y="198" text-anchor="middle" fill="#2DD4BF" font-family="sans-serif" font-size="10" font-weight="600">8,420 STEPS</text>
+  <rect x="258" y="138" width="8" height="26" rx="4" fill="#475569"/>
+</svg>
