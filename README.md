@@ -1,7 +1,10 @@
 # CartAura — E-Commerce & Order Management System (MERN Stack Capstone)
 
 **Selected Theme:** Theme 3 — *E-Commerce & Order Management System*  
-**Tech Stack:** MongoDB · Express.js · React.js · Node.js (MERN)
+**Tech Stack:** MongoDB · Express.js · React.js · Node.js (MERN)  
+**Live Frontend:** https://cartaura-frontend.vercel.app  
+**Live Backend API:** https://cartaura-backend.vercel.app/api/health  
+**GitHub Repository:** https://github.com/Anshita-2006/capstone-back
 
 CartAura is a complete, original full-stack online shopping and order management application where customers can browse curated products, search and filter by multiple attributes, manage persistent wishlists and shopping carts, apply promo codes, place orders, track live shipment milestones, print tax invoices, and publish verified product reviews—paired with an Admin Console for inventory, category, coupon, order, and revenue analytics management.
 
